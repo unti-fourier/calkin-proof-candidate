@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xurl,embedfile}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The Reduced Free Group Algebra as a Test for Nuclearity}
+\fancyhead[R]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newcommand{\minn}{\otimes_{\min}}
+\newcommand{\maxx}{\otimes_{\max}}
+\newcommand{\cstar}{C^*}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\BH}{\mathcal B}
+\newcommand{\Qcal}{\mathcal Q}
+\newcommand{\PD}{P_D}
+\title{The Reduced Free Group Algebra as a Test for Nuclearity}
+\author{Hikaru Awazu}
+\date{December 1, 2026}
+\hypersetup{pdftitle={The Reduced Free Group Algebra as a Test for Nuclearity},pdfauthor={Hikaru Awazu}}
+\begin{document}
+\embedfile[filespec={manuscript.tex},ucfilespec={manuscript.tex},desc={Exact LaTeX source},mimetype={application/x-tex}]{\jobname.tex}
+\maketitle
+\begin{abstract}
+We prove that a complex \(C^*\)-algebra \(B\) is nuclear if and only if the maximal and minimal tensor norms agree on \(B\odot C_r^*(\mathbb F_2)\). The algebra \(B\) can be nonunital and nonseparable. Exactness of the fixed right factor carries the tensor inequality to normally represented left factors in \(B^{**}\). A discrete modular reduction localizes failure of injectivity to a finite von Neumann algebra. There a damped tracial coefficient descends to the reduced free group algebra and yields a mixed value strictly larger than the spatial norm of the same tensor.
+\end{abstract}
+
+\noindent\textbf{Provenance and verification.}
+This manuscript was developed with GPT-6 and is presented by Hikaru Awazu. The earlier paper \href{https://github.com/unti-fourier/calkin-proof-candidate}{\emph{The Calkin Algebra as a Test for Nuclearity}} includes the radial criterion with an exactness hypothesis on \(B\). That criterion has been checked in Lean. The proof below gives the stronger statement in writing. Verification of this stronger statement in Lean is in progress. This manuscript has not been peer reviewed.
+
+\section{The fixed right factor}
+Let \(D_n=C_r^*(\mathbb F_n)\) and let
+\(\chi_{B,D}:B\maxx D\longrightarrow B\minn D\) be the canonical surjection extending the identity on \(B\odot D\).
+\begin{theorem}\label{thm:main}
+For every complex \(C^*\)-algebra \(B\), the following are equivalent.
+\begin{enumerate}
+\item \(B\) is nuclear.
+\item \(\chi_{B,D_2}\) is injective.
+\end{enumerate}
+\end{theorem}
+The forward implication follows from the definition of nuclearity. For the converse assume that \(\chi_{B,D_2}\) is injective, hence isometric. We may assume \(B\ne0\).
+
+Suppose \(H\) is a subgroup of a discrete group \(G\). The regular action of \(H\) on \(\ell^2(G)\) decomposes over the right cosets into copies of its regular representation. Thus \(C_r^*(H)\hookrightarrow C_r^*(G)\) is isometric. Compression to \(\ell^2(H)\) fixes \(\lambda_h\) for \(h\in H\) and annihilates \(\lambda_g\) for \(g\notin H\). It gives a unital completely positive (UCP) left inverse to the inclusion. Tensoring this retraction with \(\operatorname{id}_B\) shows that the associated maximal tensor inclusion is isometric. The minimal tensor inclusion is always isometric. Consequently
+\begin{equation}\label{eq:subgroup}
+ \chi_{B,C_r^*(G)}\text{ injective}
+ \quad\Longrightarrow\quad
+ \chi_{B,C_r^*(H)}\text{ injective}.
+\end{equation}
+For every finite \(n\ge2\), \(\mathbb F_n\) embeds in \(\mathbb F_2=\langle a,b\rangle\) via \(n\) distinct elements \(a^jba^{-j}\). Indeed, after collecting adjacent equal indices in a reduced word in these elements, successive nonzero powers of \(b\) are separated by nonzero powers of \(a\). Thus \(\chi_{B,D_n}\) is injective for every such \(n\).
+
+\section{The bidual estimate from exactness of the right algebra}
+For a von Neumann algebra \(M\) and a unital \(C^*\)-algebra \(D\), let \(P_D(M)\) mean that every commuting pair of unital representations \(\pi:M\to\BH(K)\) and \(\rho:D\to\BH(K)\), with \(\pi\) normal, satisfies
+\[
+ \left\|\sum_i\pi(x_i)\rho(d_i)\right\|
+ \leq\left\|\sum_i x_i\otimes d_i\right\|_{\min}
+ \qquad (x_i\in M,\ d_i\in D).
+\]
+
+\begin{lemma}\label{lem:right}
+If \(D\) is unital and exact and \(\chi_{B,D}\) is injective, then \(P_D(B^{**})\) holds for every \(C^*\)-algebra \(B\).
+\end{lemma}
+\begin{proof}
+Use the universal representation of \(D\), whose von Neumann closure is \(D^{**}\). Isono's weak exactness in this representation follows from exactness of \(D\) \cite[Remark 3.1.2]{isono}. Apply \cite[Theorem 3.1.3(1)(iii)]{isono} to \(D\) and the operator space \(X=B\). The central support \(z_M\) in the construction of \cite[\S2.2]{isono} is \(1\) for this choice of representation. We obtain an isometric \(*\)-homomorphism
+\[
+ \Theta:D\minn B^{**}\longrightarrow(D\minn B)^{**}.
+\]
+On an elementary tensor \(d\otimes x\), its value is \(j_D(d)\,j_B^{**}(x)\), where \(j_B(b)=1_D\otimes b\) and \(j_D\) is the canonical multiplier representation in the target bidual. In particular this map is normal in \(x\) for fixed \(d\). This construction applies to the underlying operator space of a nonunital \(B\).
+
+Fix \(\pi,\rho\) as in \(P_D(B^{**})\). Their product restricted to \(B\) defines \(T:D\minn B\to\BH(K)\) by \(T(d\otimes b)=\rho(d)\pi(b)\), using the assumed comparison and the tensor flip. It is nondegenerate since an approximate unit of \(B\) converges strongly to \(1\) in \(\pi\). Extend \(T\) normally to the bidual, writing \(\widetilde T\) for the extension. For each fixed \(d\), the two sides of
+\[
+ \widetilde T\big(\Theta(d\otimes x)\big)=\rho(d)\pi(x)
+\]
+are ultraweakly continuous in \(x\) and agree on \(B\). They agree on \(B^{**}\). Contractivity now proves the claimed inequality on the original Hilbert space.
+\end{proof}
+
+Each \(D_n\) is exact since \(\mathbb F_n\) is a free product of exact groups \cite[Corollary 3.3]{dykema}. Lemma~\ref{lem:right} therefore gives \(P_{D_n}(V)\) for \(V=B^{**}\) and every \(n\ge2\).
+
+We will also use the state formulation of \(P_D(M)\). The condition is that every state \(\omega\) of \(M\maxx D\) whose \(M\)-marginal is normal factors through \(M\minn D\). To see the equivalence, take the joint GNS representation. The central projection of \(M^{**}\) complementary to its normal summand annihilates the cyclic vector because its marginal is normal. Its image under the extended left action commutes with both actions and annihilates the joint cyclic space. The resulting left representation is normal. In particular all left slices \(x\mapsto\omega(x\otimes d)\) are normal. Conversely, applying the state formulation to vector states and \(z^*z\) gives the norm estimate for every left-normal commuting pair.
+
+The following permanence properties keep \(D\) fixed. A nonzero corner of \(M\) inherits \(P_D\) by extending a test state by normal UCP compression. The same reasoning applies to a unital subalgebra admitting a normal conditional expectation. Also \(P_D(M)\) implies \(P_D(M_k(M))\) since matrix units give the commuting representations in the form \(\operatorname{id}_{M_k}\otimes\pi\) and \(1_k\otimes\rho\), with \(\pi\) normal, and the product is the matrix amplification of the spatially continuous product for \(M,D\). Finally, suppose \(P_D(M_i)\) holds and normal UCP maps \(N\xrightarrow{a_i}M_i\xrightarrow{b_i}N\) satisfy \(b_i a_i(x)\to x\) ultraweakly for every \(x\in N\). Apply \(P_D(M_i)\) to \(\omega\circ(b_i\otimes1)\) and \((a_i\otimes1)z\), and take the limit using normality of the slices. This proves \(P_D(N)\).
+
+\section{Reduction to a finite von Neumann algebra}
+Assume for contradiction that \(V\) is not injective. In a faithful normal representation \(V\subseteq\mathcal B(K)\), the point-ultraweakly compact set of UCP maps \(\mathcal B(K)\to V\) contains no map fixing all of \(V\). Normal states separate points, so finitely many constraints of the form \(\nu_j(E(x_j))=\nu_j(x_j)\), with \(x_j\in V\) and \(\nu_j\) a normal state, already have no simultaneous solution. Let \(p\) be the support of their sum. Then \(M=pVp\) is nonzero and \(\sigma\)-finite. If \(M\) were injective, a UCP retraction from \(\mathcal B(pK)\) onto \(M\), applied after compression and supplemented by a scalar state times \(1-p\), would satisfy the finite constraints. Explicitly the map is \(T\mapsto E_p(pTp)+\psi(T)(1-p)\), for a state \(\psi\) of \(\mathcal B(K)\) and a UCP retraction \(E_p\) onto \(pVp\). Since \(\nu_j(x)=\nu_j(pxp)\), it satisfies every constraint. Thus \(M\) is noninjective, and \(P_{D_n}(M)\) holds for every \(n\ge2\).
+
+Take a faithful normal state \(\phi\) on \(M\), and let
+\[
+   R=M\rtimes_{\sigma^\phi} \mathbb Z[1/2],
+\]
+where the acting group is discrete. Haagerup--Junge--Xu~\cite[Theorem 2.1 and Lemmas 2.4(ii), 2.7]{hjx} give increasing finite von Neumann subalgebras \(R_j\subset R\) with normal conditional expectations \(\Phi_j:R\to R_j\) tending point-\(\sigma\)-strongly to the identity. Each \(R_j\) has a faithful normal tracial state, obtained on the centralizer of the corresponding perturbed faithful normal state. If all \(R_j\) were injective, extend each \(\Phi_j\) to a UCP map on the bounded operators of a faithful normal representation of \(R\). Any point-ultraweak cluster map is a UCP retraction onto \(R\). Injectivity then passes to the range \(M\) of the normal coefficient expectation \(R\to M\). Choose a noninjective \(F_0=R_j\).
+
+For completeness the transport through \(R\) is explicit. In the regular representation put \(H_0=\mathbb Z[1/2]\), \(\alpha_s=\sigma_s^\phi\), and write \(\pi(x)_{pp}=\alpha_{-p}(x)\). Take a F{\o}lner net of finite nonempty subsets of \(H_0\). For each member \(S\) use
+\[
+ a_S(x)=[x_{pq}]_{p,q\in S},\qquad
+ b_S([c_{pq}])=\frac{1}{|S|}\sum_{p,q\in S}\lambda_p\pi(c_{pq})\lambda_q^*.
+\]
+The matrix entries of \(R\) lie in \(M\). The maps through \(M_{|S|}(M)\) are normal UCP by compression and the row of unitaries \(|S|^{-1/2}[\lambda_p]\). On \(\pi(m)\lambda_g\) the composite multiplies by \(c_S(g)=|S\cap(g+S)|/|S|\): when \(p-q=g\) its corresponding term is \(\lambda_p\pi(\alpha_{-p}(m))\lambda_q^*=\pi(m)\lambda_g\). By normality and ultraweak density of Fourier polynomials, each \((p,q)\) entry of the composite on \(R\) is \(c_S(p-q)x_{pq}\). On bounded sets the resulting entrywise convergence implies ultraweak convergence, by testing on finite-support vectors and then on arbitrary normal functionals. The stability facts prove \(P_D(R)\), and the expectation \(\Phi_j\) gives \(P_D(F_0)\).
+
+By Haagerup's injectivity criterion for finite von Neumann algebras~\cite[Lemma 2.2]{haag85}, for some nonzero central projection \(e\in F_0\) and finitely many relative unitaries \(u_j\in F=eF_0\), the average \(d\) of \(u_j\otimes\overline{u_j}\) in \(F\minn\overline F\) has norm \(<1\). Here \(\overline F\) denotes the conjugate algebra. Expanding \((d^*d)^\ell\) as an average and keeping repetitions gives, for large enough \(\ell\), relative unitaries \(v_1,\ldots,v_n\) such that
+\[
+ q=\left\|\frac1n\sum_{i=1}^n v_i\otimes\overline{v_i}\right\|_{\min}<\frac18.
+\]
+Repeating each entry equally often preserves the average and ensures \(n\ge5\). Let \(\tau\) be the faithful normal trace of \(F_0\) restricted to \(F\) and normalized. The corner \(F\) still has \(P_{D_n}(F)\). The construction of \(F\) and of the tuple did not depend on the right algebra.
+
+\section{Radial damping and the contradiction}
+Let \(G=\F_n=\langle s_1,\ldots,s_n\rangle\), and let \(U:G\to\mathcal U(F)\) send \(s_i\) to \(v_i\). Represent \(F\) by left multiplication on \(H=L^2(F,\tau)\), write \(\Omega=1_F\), and put \(\zeta=\Omega\otimes\overline\Omega\). For \(d_v=n^{-1}\sum_i v_i\otimes\overline{v_i}\) let \(S=(d_v+d_v^*)/2\); then \(\|S\|\le q\). Write \(\mathcal A=\{s_i,s_i^{-1}:1\le i\le n\}\). Expanding \(S^k\) and using nonnegativity of every scalar term gives
+\begin{equation}\label{eq:moments}
+\sum_{|g|=k}|\tau(U(g))|^2
+ \le \sum_{w\in\mathcal A^k}|\tau(U(w))|^2
+ = (2n)^k\langle\zeta,S^k\zeta\rangle
+ \le (2nq)^k .
+\end{equation}
+Each reduced word of length \(k\) occurs once among the words without cancellation, and the other summands are nonnegative. The absolute value of the displayed matrix coefficient is bounded by \(\|S\|^k\).
+
+Put \(r=2/\sqrt n\). The function \(g\mapsto r^{|g|}\) is positive definite. For any finite vertex set, in the subtree it spans assign two unit vectors with mutual inner product \(r\) to the two sides of each edge. The corresponding tensor-product vectors have Gram matrix \(r^{\operatorname{dist}(g,h)}\). See also Haagerup~\cite[Lemma 1.2]{haag79}. Use its cyclic representation \((\kappa_r,\eta)\). On \(H\otimes H_{\kappa_r}\) the commuting actions
+\[
+ L(x)\otimes1,\qquad \rho(g)=R(U(g)^*)\otimes\kappa_r(g),
+ \qquad R(a)b=ba
+\]
+give a left-normal mixed state at \(\xi=\Omega\otimes\eta\). Both right multiplication and taking adjoints reverse order, so \(\rho\) is a group representation. We take inner products linear in the second variable. Its scalar marginal has coefficients \(f(g)=\tau(U(g)^*)r^{|g|}\). By \eqref{eq:moments}, \(\sum_g|f(g)|^2\le\sum_{k\ge0}(8q)^k<\infty\). The inequality
+\[
+ \left|\sum_g c_gf(g)\right|
+ \le \|f\|_2\left\|\left(\sum_g c_g\lambda_g\right)\delta_e\right\|_2
+\]
+shows that this marginal factors through \(D_n\). It is a state there, by continuity and by positivity on group-ring squares.
+
+The mixed state also factors through the reduced right algebra. Indeed if \(i\in\ker(C^*(G)\to D_n)\) and \(b\in C^*(G)\), then \(\|\rho(ib)\xi\|^2=0\) by the factorization of the marginal. Commutation with the left action gives \(\rho(i)(L(x)\otimes1)\rho(b)\xi=0\) for all \(x\in F\). The closed span of these vectors is reducing for both actions. On it the right action factors through \(D_n\), the left action remains normal, and all mixed values at \(\xi\) are unchanged. The descent uses the product coefficient \(f\).
+
+Consider the single self-adjoint tensor
+\[
+ y=\frac{1}{2n}\sum_{i=1}^n
+    \big(v_i\otimes\lambda_{s_i}+v_i^*\otimes\lambda_{s_i}^*\big)
+    \quad\text{in } F\odot D_n .
+\]
+The mixed state has value \(r\) on \(y\), since \(L(v_i)R(v_i^*)\Omega=\Omega\) and similarly for the adjoint term. In the faithful spatial representation the unitary \(\alpha\otimes\delta_h\mapsto L(U(h))^*\alpha\otimes\delta_h\) conjugates every \(L(U(g))\otimes\lambda_g\) to \(1\otimes\lambda_g\). Hence, by Kesten~\cite[Theorem 3]{kesten},
+\[
+  \|y\|_{\min}=\frac{\sqrt{2n-1}}{n}<\frac2{\sqrt n}=r .
+\]
+This contradicts \(P_{D_n}(F)\). Thus \(V=B^{**}\) is injective. The Choi--Effros criterion~\cite{ce} implies nuclearity of \(B\), proving Theorem~\ref{thm:main} in full generality.
+
+\section{Scope of the test}
+\begin{corollary}
+If a discrete group \(\Gamma\) contains \(\mathbb F_2\), then \(C_r^*(\Gamma)\) detects nuclearity among all complex \(C^*\)-algebras.
+\end{corollary}
+\begin{proof}
+Combine \eqref{eq:subgroup} with Theorem~\ref{thm:main}. Nuclearity gives equality with every right factor.
+\end{proof}
+In particular this applies to \(\Gamma=\mathbb F_\infty\). In 2021, Ivanescu and Ku\v{c}erovsk\'y \cite[Question 5]{ik} asked about this right factor for a simple exact left algebra. Theorem~\ref{thm:main} and the corollary allow arbitrary \(B\).
+
+Kavruk \cite[Corollary 2.3(3)]{kavruk} proved that the universal algebra \(C_u^*(\mathcal W_{3,2})\) detects nuclearity for unital left algebras. Pop \cite[Propositions 4.1, 5.4]{pop} identified the Calkin comparison with exactness and the local lifting property (LLP) and showed that \(C^*(\mathbb F_\infty)\minn\Qcal\) detects nuclearity, where \(\Qcal=\BH(\ell^2)/\mathcal K(\ell^2)\). The full free group algebra \(C^*(\mathbb F_\infty)\) alone tests the weak expectation property, and \(\BH(\ell^2)\) tests the LLP \cite[Proposition 1.1]{kirchberg}. Pisier \cite[Definition 9 and Theorem 28]{pisier} showed that a liberal right algebra, including \(D_2\), yields nuclearity under a finite length hypothesis on the pair. The hypothesis of Theorem~\ref{thm:main} concerns the canonical comparison alone. Its proof obtains a spatial norm obstruction directly from a noninjective finite stage.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{pop} F. Pop, \emph{On \(C^*\)-algebras which detect nuclearity}, Bull. Aust. Math. Soc. 107 (2023), \href{https://doi.org/10.1017/S0004972722000387}{DOI: 10.1017/S0004972722000387}.
+\bibitem{kirchberg} E. Kirchberg, \emph{On nonsemisplit extensions, tensor products and exactness of group \(C^*\)-algebras}, Invent. Math. 112 (1993), 449--489.
+\bibitem{hjx} U. Haagerup, M. Junge and Q. Xu, \emph{A reduction method for noncommutative \(L_p\)-spaces and applications}, Trans. Amer. Math. Soc. 362 (2010), 2125--2165, \href{https://arxiv.org/abs/0806.3635}{arXiv:0806.3635}.
+\bibitem{haag85} U. Haagerup, \emph{Injectivity and decomposition of completely bounded maps}, Operator Algebras and their Connections with Topology and Ergodic Theory, Lecture Notes in Math. 1132 (1985), 170--222.
+\bibitem{haag79} U. Haagerup, \emph{An example of a nonnuclear \(C^*\)-algebra which has the metric approximation property}, Invent. Math. 50 (1979), 279--293.
+\bibitem{kesten} H. Kesten, \emph{Symmetric random walks on groups}, Trans. Amer. Math. Soc. 92 (1959), 336--354.
+\bibitem{ce} M.-D. Choi and E. G. Effros, \emph{Nuclear \(C^*\)-algebras and injectivity: the general case}, Indiana Univ. Math. J. 26 (1977), 443--446.
+\bibitem{isono} Y. Isono, \emph{Weak exactness for \(C^*\)-algebras and application to condition (AO)}, J. Funct. Anal. 264 (2013), 964--998, \href{https://arxiv.org/abs/1206.0388}{arXiv:1206.0388}.
+\bibitem{dykema} K. J. Dykema, \emph{Exactness of reduced amalgamated free product \(C^*\)-algebras}, Forum Math. 16 (2004), 161--180, \href{https://arxiv.org/abs/math/9911001}{arXiv:math/9911001}.
+\bibitem{ik} C. Ivanescu and D. Ku\v{c}erovsk\'y, \emph{\(\mathrm{Cu}\)-nuclearity implies LLP and exactness}, New York J. Math. 27 (2021), 918--922, \href{https://nyjm.albany.edu/j/2021/27-36.html}{journal article}.
+\bibitem{kavruk} A. S. Kavruk, \emph{On a non-commutative analogue of a classical result of Namioka and Phelps}, J. Funct. Anal. 269 (2015), 3282--3303, \href{https://arxiv.org/abs/1412.7936}{arXiv:1412.7936}.
+\bibitem{pisier} G. Pisier, \emph{Simultaneous similarity, bounded generation and amenability}, Tohoku Math. J. (2) 59 (2007), 79--99. The theorem numbering cited is that of the \href{https://arxiv.org/abs/math/0508223}{2005 preprint, arXiv:math/0508223}.
+\end{thebibliography}
+\end{document}
