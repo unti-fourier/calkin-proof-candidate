@@ -26,13 +26,14 @@
 \hypersetup{pdftitle={The Reduced Free Group Algebra as a Test for Nuclearity},pdfauthor={Hikaru Awazu}}
 \begin{document}
 \embedfile[filespec={manuscript.tex},ucfilespec={manuscript.tex},desc={Exact LaTeX source},mimetype={application/x-tex}]{\jobname.tex}
+\IfFileExists{free-group-test-lean-4.27.0.zip}{\embedfile[filespec={free-group-test-lean-4.27.0.zip},ucfilespec={free-group-test-lean-4.27.0.zip},desc={Lean sources and audit},mimetype={application/zip}]{free-group-test-lean-4.27.0.zip}}{}
 \maketitle
 \begin{abstract}
 We prove that a complex \(C^*\)-algebra \(B\) is nuclear if and only if the maximal and minimal tensor norms agree on \(B\odot C_r^*(\mathbb F_2)\). The algebra \(B\) can be nonunital and nonseparable. Exactness of the fixed right factor carries the tensor inequality to normally represented left factors in \(B^{**}\). A discrete modular reduction localizes failure of injectivity to a finite von Neumann algebra. There a damped tracial coefficient descends to the reduced free group algebra and yields a mixed value strictly larger than the spatial norm of the same tensor.
 \end{abstract}
 
 \noindent\textbf{Provenance and verification.}
-This manuscript was developed with GPT-6 and is presented by Hikaru Awazu. The earlier paper \href{https://github.com/unti-fourier/calkin-proof-candidate}{\emph{The Calkin Algebra as a Test for Nuclearity}} includes the radial criterion with an exactness hypothesis on \(B\). That criterion has been checked in Lean. The proof below gives the stronger statement in writing. Verification of this stronger statement in Lean is in progress. This manuscript has not been peer reviewed.
+This manuscript was developed with GPT-6 and is presented by Hikaru Awazu. The earlier paper \href{https://github.com/unti-fourier/calkin-proof-candidate}{\emph{The Calkin Algebra as a Test for Nuclearity}} includes the radial criterion with an exactness hypothesis on \(B\). That criterion has been checked in Lean. The stronger equivalence has also been checked in Lean 4.27.0. The PDF includes the formalization and its audit instructions. This manuscript has not been peer reviewed.
 
 \section{The fixed right factor}
 Let \(D_n=C_r^*(\mathbb F_n)\) and let
