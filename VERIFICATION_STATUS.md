@@ -2,7 +2,9 @@
 
 ## 改訂版：自由群の語長を用いる証明
 
-[PDF](docs/The_Calkin_Algebra_as_a_Test_for_Nuclearity_public.pdf)・[LaTeX](docs/The_Calkin_Algebra_as_a_Test_for_Nuclearity_public.tex)
+[PDF](docs/The_Calkin_Algebra_as_a_Test_for_Nuclearity_public.pdf)・[LaTeX](docs/The_Calkin_Algebra_as_a_Test_for_Nuclearity_public.tex)・[Lean 4.27.0 ソース ZIP](docs/calkin-radial-lean-4.27.0.zip)
+
+ZIP には主定理を含むローカル依存 1,149 モジュール、固定した依存パッケージ一覧、再現手順、公理監査用の `Audit.lean` を収録しています。PDF にも同じ ZIP と TeX を添付しています。
 
 - 書面証明：固定した Calkin 代数から exactness と LLP を得る部分、左側が正常なテンソル積テストへの移送、finite な von Neumann 環への帰着、自由群の語長による減衰と最小ノルム計算を記載しています。改訂した論証を別々の AI による書面検算で確認しました。
 - 査読・人による検証：査読は受けていません。AI による検算は人による独立した査読ではありません。
