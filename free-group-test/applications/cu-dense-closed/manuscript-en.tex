@@ -1,0 +1,254 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=23mm,top=21mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A Cuntz semigroup test for nuclearity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Prim}{\operatorname{Prim}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\K}{\mathcal K}
+\newcommand{\mn}{\otimes_{\min}}
+\newcommand{\mx}{\otimes_{\max}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={A Cuntz semigroup test for nuclearity using the reduced free group algebra},pdfauthor={Hikaru Awazu},pdflang={en}}
+\title{A Cuntz semigroup test for nuclearity\\using the reduced free group algebra}
+\author{Hikaru Awazu}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(D=C_r^*(\F)\). If the closed points are dense in the primitive ideal
+space of a complex \(C^*\)-algebra \(A\), an abstract isomorphism between the
+Cuntz semigroups of \(A\mx D\) and \(A\mn D\) implies that \(A\) is
+nuclear. An order isomorphism of their closed ideal lattices already suffices.
+The kernel of the canonical comparison is the intersection of all maximal
+proper closed ideals of \(A\mx D\), while the corresponding intersection in
+\(A\mn D\) is zero. We give the argument for arbitrary cardinality and
+without an exactness or unit hypothesis on \(A\).
+\end{abstract}
+
+\section{The criterion}
+For a \(C^*\)-algebra \(B\), write \(\Id(B)\) for the lattice of all
+norm-closed two-sided ideals, ordered by inclusion. Write \(\Cu(B)\) for
+the ordered semigroup of Cuntz classes of positive elements in
+\(B\mn\K(\ell^2(\mathbb N))\). We use the hull--kernel topology on
+\(\Prim(B)\).
+
+\begin{theorem}\label{thm:main}
+Let \(A\) be a complex \(C^*\)-algebra whose closed points are dense in
+\(\Prim(A)\). Set \(D=C_r^*(\F)\), \(C=A\mx D\), and \(E=A\mn D\).
+The following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item \(A\) is nuclear.
+\item \(\Cu(C)\cong\Cu(E)\) as Cuntz semigroups.
+\item \(\Id(C)\cong\Id(E)\) as ordered sets.
+\end{enumerate}
+\end{theorem}
+
+In (2) and (3) the isomorphism can be arbitrary. In particular, it need
+not be the map induced by the canonical quotient \(q:C\to E\). This is
+the issue in recovering nuclearity: the fixed free-group test
+\cite[Theorem~1]{awazu} asks whether this particular \(q\) is injective.
+We will identify \(\ker q\) using only the order on \(\Id(C)\).
+
+Ivanescu and Ku\v{c}erovsk\'y's 2019 Question~6.3 \cite{ik19} asks about
+the canonical Cu maps for every right factor. Their 2021 Corollary~7
+\cite{ik} answers that question. Definition~1 of the same paper calls
+\(A\) \emph{weakly Cu-nuclear} when an abstract Cu-isomorphism exists
+for every right factor. Their Theorem~2 and Corollary~6 give a
+finite-ideal criterion. Their Question~5 concerns equality of tensor
+norms with \(C_r^*(\mathbb F_\infty)\) for simple exact \(A\).
+Theorem~\ref{thm:main} instead recovers the kernel of \(q\) from a
+single abstract isomorphism under a density hypothesis.
+
+\section{Recovering the kernel}
+Put \(m(B)=\bigcap_J J\), with \(J\) ranging over the maximal proper
+closed two-sided ideals of \(B\). The empty intersection is \(B\).
+No modularity condition is imposed on ideals, so the nonzero simple
+quotients may be nonunital. Every such quotient has a faithful
+irreducible representation. By the hull--kernel closure formula, closed
+points of \(\Prim(B)\) are precisely these maximal ideals, and
+\[
+ \overline{\{P\in\Prim(B):\{P\}\text{ is closed}\}}
+   =\{P\in\Prim(B):m(B)\subseteq P\}.
+\]
+Since the intersection of all primitive ideals is zero, the density
+hypothesis means \(m(B)=0\). Equivalently, simple quotients separate
+the elements of \(B\).
+
+\begin{lemma}\label{lem:kernel}
+Let \(S\) be a nonzero simple unital \(C^*\)-algebra, let \(B\) be any
+\(C^*\)-algebra, and let \(p:B\mx S\to B\mn S\) be the comparison. Then
+\(m(B\mx S)=p^{-1}(m(B\mn S))\). If \(m(B)=0\), then \(m(B\mn S)=0\).
+\end{lemma}
+\begin{proof}
+Let \(J\) be a maximal proper closed ideal of \(B\mx S\). Represent its
+nonzero simple quotient faithfully and irreducibly. The resulting
+nondegenerate representation has commuting marginals \(\alpha,\beta\)
+on \(B,S\), respectively. The right marginal is obtained from the
+multiplier action when \(B\) lacks a unit, and is faithful by simplicity
+of \(S\). Put \(P=\ker\alpha\). The center of \(M=\alpha(B)''\) commutes
+with both marginals, hence acts by scalars. Multiplication on
+\(M\odot M'\) is algebraically injective since \(M\) is a factor
+\cite[Lemma~4.1]{hr}. Its restriction thus equips \((B/P)\odot S\) with a
+genuine \(C^*\)-norm. The completion in this norm is the represented
+simple quotient.
+
+By minimality of the spatial norm \cite[Theorem~2]{takesaki}, the
+identity on this algebraic tensor product extends to a surjection
+\[
+ (B\mx S)/J \longrightarrow (B/P)\mn S .
+\]
+The image is nonzero, so the surjection is faithful. Its composite with
+the quotient by \(J\) is \((q_P\otimes\mathrm{id}_S)p\), as can be
+checked on elementary tensors, where \(q_P:B\to B/P\). Consequently
+\(\ker p\subseteq J\). The quotient correspondence now identifies
+the maximal proper ideals upstairs with the inverse images of all those
+downstairs. Intersecting gives the first assertion.
+
+If \(B\ne0\) and \(m(B)=0\), the direct sum of faithful representations
+of the simple quotients \(B/J\), composed with the quotient maps, is
+faithful on \(B\). Tensor with a faithful representation of \(S\).
+The resulting faithful spatial representation splits over the same
+index set. Each quotient \((B/J)\mn S\) is simple by the corollary to
+\cite[Theorem~2, p.~117]{takesaki}. Thus these quotient maps have
+maximal kernels with zero intersection. The assertion also holds for
+\(B=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Powers' theorem \cite{powers} makes \(D\) simple. Applying
+Lemma~\ref{lem:kernel} gives
+\[
+                        m(C)=\ker q,\qquad m(E)=0 .
+\]
+An order isomorphism of complete lattices preserves the meet of all
+maximal proper elements, as well as the least element. Thus (3) forces
+\(\ker q=0\). The fixed free-group test \cite[Theorem~1]{awazu} gives (1).
+Conversely, nuclearity makes \(q\) a \(*\)-isomorphism and gives (2).
+
+For (2) to imply (3), use Antoine--Perera--Thiel
+\cite[Proposition~5.1.10]{apt}. For every \(B\), the map taking \(I\)
+to the classes represented by positive elements of \(I\mn\K\) is an
+order isomorphism from \(\Id(B)\) onto \emph{all} ideals of \(\Cu(B)\).
+These are hereditary submonoids closed under suprema of increasing
+sequences. An abstract Cu-isomorphism carries them bijectively to one
+another. This use of the proposition allows ideals of any generating
+cardinality.
+\end{proof}
+
+\begin{corollary}
+For a complex \(C^*\)-algebra whose primitive ideal space has dense closed
+points, weak Cu-nuclearity is equivalent to nuclearity.
+\end{corollary}
+\begin{proof}
+The all-factors condition includes \(D\). Nuclearity gives the
+canonical isomorphism for every right factor.
+\end{proof}
+
+\section{The two tensor squares of the free group algebra}
+Take \(A=D\), let \(a,b\) freely generate \(\F\), and set
+\(S_0=\{a,a^{-1},b,b^{-1}\}\). With \(u_s=\lambda(s)\), consider the
+same self-adjoint algebraic tensor in both completions,
+\[
+                      x=\sum_{s\in S_0}u_s\otimes u_s .
+\]
+On \(\ell^2(\F)\), the right regular representation
+\(\rho(s)\delta_h=\delta_{hs^{-1}}\) is unitarily equivalent to
+\(\lambda\) by inversion of the basis indices, and commutes with it.
+Each \(\lambda(s)\rho(s)\) fixes \(\delta_e\). Thus \(4\) belongs to the
+maximal spectrum of \(x\), and the triangle inequality gives
+\(\|x\|_{\max}=4\).
+
+\newpage
+\noindent For the spatial norm use \(\lambda\otimes\lambda\):
+the diagonal action on \(\F\times\F\) splits into free orbits. On each
+orbit \(x\) acts as the adjacency operator of the four-regular tree.
+Kesten's formula \cite[Theorem~3]{kesten} gives \(\|q(x)\|=2\sqrt3\).
+Functional calculus therefore exhibits a nonzero positive element of
+\(\ker q\), namely \((x-2\sqrt3\,1)_+\).
+
+The spatial square is simple, whereas the maximal square has the
+nonzero proper ideal \(\ker q\). Their ideal lattices and their Cuntz
+semigroups are different even abstractly. Both squares nevertheless
+have a unique tracial state. Indeed \(D\) has the unique tracial state
+\(\tau\) \cite{powers}. For any tracial state \(\omega\) on either square
+and \(d\ge0\), the positive trace \(c\mapsto\omega(c\otimes d)\) on \(D\)
+has mass \(\omega(1\otimes d)=\tau(d)\). Linearity identifies \(\omega\)
+with the product trace on elementary tensors. The product trace on the
+maximal square is the pullback of the spatial product trace.
+
+\section{Formal statement and verification}
+The companion Lean 4.27.0 sources use positive elements in the spatial
+stabilization. The relation \(a\precsim b\) means
+\(a\in\overline{\{v^*bv:v\in B\mn\K\}}\) in norm. Addition on the
+quotient by mutual comparison uses the even and odd copies of
+\(\ell^2(\mathbb N)\). In the namespace
+\texttt{Calkin.CuFixedTestApplication} the two declarations are
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{closedIdealsEquiv}, the order isomorphism of all closed ideals
+with all Cu-ideals for any complex \(C^*\)-algebra;
+\item \texttt{nuclearAt\_iff\_cuIso}, the equivalence of (1) and (2) for
+\(D=C_r^*(\F)\) under the dense-closed-points hypothesis.
+\end{itemize}
+Here a Cu-isomorphism is a zero- and addition-preserving order isomorphism
+of the concrete classes. The order isomorphism preserves existing
+increasing suprema and the sequential way-below relation in both
+directions. This agrees with the isomorphism notion on the usual Cuntz
+semigroup. The formal ideal proof constructs the specific suprema it
+uses from weighted positive series. An independent construction of
+suprema for every increasing sequence (Cu axiom O1) lies outside this
+formalization.
+
+The 22 modules completing the ideal correspondence and its application
+were recompiled in a fresh output directory against the pinned
+dependencies. An independent import checked the final declaration and
+its transitive axioms: propositional extensionality, classical choice
+and quotient soundness. The closed-ideal criterion in (3) uses the
+previously checked fixed free-group theorem. The tensor-square
+calculation above is a written illustration.
+This manuscript was developed with GPT-6 and is presented by Hikaru
+Awazu. It has not been peer reviewed.
+
+\begin{thebibliography}{8}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{apt} R. Antoine, F. Perera and H. Thiel,
+\href{https://arxiv.org/abs/1410.0483}{\emph{Tensor products and regularity properties of Cuntz semigroups}},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no.~1199.
+\bibitem{awazu} H. Awazu,
+\href{https://github.com/unti-fourier/calkin-proof-candidate/blob/fed573443facf0d79ee12ca1eb039401f133d05a/free-group-test/manuscript.pdf}{\emph{The Reduced Free Group Algebra as a Test for Nuclearity}},
+preprint (2026), Theorem~1.
+\bibitem{hr} A. Humeniuk and C. Ramsey,
+\href{https://doi.org/10.4153/S0008414X25000045}{\emph{The lattice of \(C^*\)-covers of an operator algebra}},
+Canad. J. Math. \textbf{78} (2026), 1630--1658, online 2025.
+\bibitem{ik19} C. Ivanescu and D. Ku\v{c}erovsk\'y,
+\href{https://nyjm.albany.edu/j/2019/25-20.html}{\emph{Traces and Pedersen ideals of tensor products of nonunital \(C^*\)-algebras}},
+New York J. Math. \textbf{25} (2019), 423--450.
+\bibitem{ik} C. Ivanescu and D. Ku\v{c}erovsk\'y,
+\href{https://nyjm.albany.edu/j/2021/27-36.html}{\emph{Cu-nuclearity implies LLP and exactness}},
+New York J. Math. \textbf{27} (2021), 918--922.
+\bibitem{kesten} H. Kesten,
+\href{https://doi.org/10.1090/S0002-9947-1959-0109367-6}{\emph{Symmetric random walks on groups}},
+Trans. Amer. Math. Soc. \textbf{92} (1959), 336--354.
+\bibitem{powers} R. T. Powers,
+\href{https://doi.org/10.1215/S0012-7094-75-04213-1}{\emph{Simplicity of the \(C^*\)-algebra associated with the free group on two generators}},
+Duke Math. J. \textbf{42} (1975), 151--156.
+\bibitem{takesaki} M. Takesaki,
+\href{https://doi.org/10.2748/tmj/1178243737}{\emph{On the cross-norm of the direct product of \(C^*\)-algebras}},
+T\^ohoku Math. J. (2) \textbf{16} (1964), 111--122.
+\end{thebibliography}
+\end{document}

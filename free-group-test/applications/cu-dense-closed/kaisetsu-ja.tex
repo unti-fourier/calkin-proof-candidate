@@ -1,0 +1,114 @@
+% !TeX program = lualatex
+\documentclass[a4paper,10pt]{ltjsarticle}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{luatexja-fontspec}
+\setmainjfont{HaranoAjiMincho-Regular.otf}[BoldFont=HaranoAjiMincho-Bold.otf]
+\setsansjfont{HaranoAjiGothic-Medium.otf}
+\usepackage{amsmath,amssymb}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Cuntz semigroup による核性判定},
+  pdfauthor={Hikaru Awazu},pdflang={ja}}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Prim}{\operatorname{Prim}}
+\newcommand{\FF}{\mathbb F_2}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.25em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cuntz semigroup による核性判定\par}
+\medskip
+{\large 固定した自由群環と極大イデアルの共通部分\par}
+\smallskip
+Hikaru Awazu \qquad 2026年12月2日
+\end{center}
+
+複素 \(C^*\) 環 \(A\) が核型であるとは、任意の \(C^*\) 環 \(B\) に対して
+代数的テンソル積 \(A\odot B\) の最大ノルムと最小ノルムが一致することをいう。
+右側の環を \(D=C_r^*(\FF)\) に固定しても核性を判定できることが、
+自由群テストで分かっている［1］。ここでは、二つの完備化の Cuntz semigroup
+（記号 \(\Cu\)）を比べることでも、閉イデアルの順序を比べることでも核性が判定できる場合を述べる。
+
+\section*{どの情報があればよいか}
+\(\Prim(A)\) は既約表現の核を点とする原始イデアル空間である。
+一点集合 \(\{P\}\) が閉であることは、\(P\) が極大な真の閉両側イデアルであることに等しい。
+「閉点が稠密」とは、空でない開集合がどれも少なくとも一つ閉点を含むことをいう。
+代数の言葉では、各 \(a\ne0\) がどれかの単純商で零でない像を持つという条件である。
+
+\noindent\textbf{定理。}
+\(\Prim(A)\) の閉点が稠密であるとする。
+\(C=A\otimes_{\max}D\)、\(E=A\otimes_{\min}D\) とおくと、次の三条件は同値である。
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item \(A\) は核型である。
+\item \(\Cu(C)\) と \(\Cu(E)\) は Cuntz semigroup として同型である。
+\item \(\Id(C)\) と \(\Id(E)\) は順序同型である。ここで \(\Id\) はすべての閉両側イデアルを包含で順序づけた束である。
+\end{enumerate}
+\(A\) は非単位・非可分でもよく、exactnessの仮定も要らない。
+条件2と3が求めるのは、それぞれの構造を保つ同型が\emph{存在する}ことだけである。
+どの元が標準全射 \(q:C\to E\) で対応するかは、同型のデータに含まれない。
+
+\section*{抽象的な同型が標準写像の核を決める理由}
+\(m(B)\) を \(B\) の極大な真の閉両側イデアルすべての共通部分とする。
+これは順序だけから決まる。極大な真のイデアルとは全体のすぐ下の元であり、
+共通部分とはそれらの最大下界だからである。定理の仮定は \(m(A)=0\) と書ける。
+このとき、自由群環を右に置いた二つの完備化では
+\[
+                    m(E)=0,\qquad m(C)=\ker q
+\]
+が成り立つ。第一の等式は、\(A\) を分離する単純商を \(D\) と空間テンソル積にして得る。
+\(D\) は単純であり［2］、これらの単純商の族は \(E\) の元も分離する。
+第二の等式は単純商 \(C/J\) を一つずつ調べて得る。左因子の核を \(P\) とすると、
+\((A/P)\odot D\) はこの商に忠実に表現される。そのノルムは最小ノルムを支配するので、
+\(C/J\) から非零の空間テンソル積 \((A/P)\otimes_{\min}D\) への全射ができる。
+単純性からこれは同型であり、従って \(\ker q\subseteq J\) となる。
+こうして \(C\) の極大イデアルは \(E\) の極大イデアルの逆像で尽くされる。
+
+条件3の順序同型は \(m(C)\) を \(m(E)\) に、零イデアルを零イデアルに送る。
+よって \(\ker q=0\) となり、自由群テストから \(A\) の核性が従う。
+
+\newpage
+\section*{Cuntz semigroup から閉イデアルを取り出す}
+\(\Cu(B)\) の元は、安定化 \(B\otimes\mathcal K(\ell^2(\mathbb N))\) の正元の比較類である。
+\(a\precsim b\) は、\(a\) が \(v^*bv\) の形の元のノルム極限として得られることを意味する。
+閉イデアル \(I\) に対し、\(I\otimes\mathcal K\) に代表元を持つ類を集める。
+こうして \(\Id(B)\) と \(\Cu(B)\) の全イデアルの束との間に順序同型が得られる
+［3、命題5.1.10］。後者のイデアルは、零を含み、下方閉であり、加法と増加列の上限で閉じる。
+この対応は可算生成性を要さない。従って条件2から条件3が従う。
+逆に \(A\) が核型なら \(q\) 自身が \(*\)-同型となり、条件2の同型を誘導する。
+
+\section*{同じテンソルに二つのノルムが現れる例}
+\(A=D\) とすると、単純性から \(\Prim(D)\) は一点である。
+\(\FF=\langle a,b\rangle\)、\(S=\{a,a^{-1},b,b^{-1}\}\) とし、
+左正則表現 \(\lambda\) を使って \(z=\sum_{s\in S}\lambda_s\otimes\lambda_s\) を考える。
+同じ \(\ell^2(\FF)\) 上で右正則表現を
+\(\rho_s\delta_h=\delta_{hs^{-1}}\) とおけば、\(\lambda\) と \(\rho\) は可換で、
+\(\lambda_s\rho_s\delta_e=\delta_e\) である。従って最大ノルムは少なくとも \(4\)、
+三角不等式によりちょうど \(4\) である。
+
+最小ノルムは \(\lambda\otimes\lambda\) で計算する。
+\(\FF\times\FF\) への対角左移動は各軌道上で左正則作用なので、
+\(z\) は各軌道で次数 \(4\) の木の隣接作用素として働く。
+Kesten の定理［4、定理3］から \(\|z\|_{\min}=2\sqrt3<4=\|z\|_{\max}\)。
+正の部分 \((z-2\sqrt3\,1)_+\) は最大完備化で非零、最小完備化で零になる。
+一方、両方の完備化のトレース状態は正則トレースの積 \(\tau\otimes\tau\) だけである。
+実際、トレース状態 \(\omega\) と \(d\ge0\) に対し、\(a\mapsto\omega(a\otimes d)\) は
+\(D\) 上の正のトレースで、トレース状態の一意性から \(\tau(d)\tau(a)\) に等しい。
+この例ではトレース状態が一致しても、閉イデアル束と Cuntz semigroup は両方とも異なる。
+
+\paragraph{形式検証の範囲。}
+主定理は Lean 4.27.0 で検証した。形式化した同型は、安定化の正元の類の順序・零・
+ブロック和を保つ。増加列に上限があれば順序同型はそれを保存する。検証には
+上記の全イデアル対応と核性への両方向の含意が含まれる。
+一般の増加列に上限が存在するという Cuntz semigroup の公理 O1 自体の独立した証明は範囲外である。
+本研究と原稿の作成には GPT-6 を使用した。査読は未実施である。
+
+\paragraph{文献}
+{\small
+\noindent［1］H. Awazu (2026), \href{https://github.com/unti-fourier/calkin-proof-candidate/blob/fed573443facf0d79ee12ca1eb039401f133d05a/free-group-test/manuscript.tex}{\emph{The Reduced Free Group Algebra as a Test for Nuclearity}}, Theorem 1.\par
+\noindent［2］R. T. Powers (1975), \href{https://doi.org/10.1215/S0012-7094-75-04213-1}{\emph{Simplicity of the \(C^*\)-algebra associated with the free group on two generators}}, Duke Math. J. 42, 151--156.\par
+\noindent［3］R. Antoine, F. Perera and H. Thiel (2018), \href{https://arxiv.org/abs/1410.0483}{\emph{Tensor products and regularity properties of Cuntz semigroups}}, Mem. Amer. Math. Soc. 251, Proposition 5.1.10.\par
+\noindent［4］H. Kesten (1959), \href{https://doi.org/10.1090/S0002-9947-1959-0109367-6}{\emph{Symmetric random walks on groups}}, Trans. Amer. Math. Soc. 92, 336--354.\par
+}
+\end{document}
